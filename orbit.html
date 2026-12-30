@@ -1,0 +1,50 @@
+---
+permalink: /orbit/
+---
+{% raw %}<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoxQuest · Word Orbit</title><meta name="description" content="60초 영어 단어 미션. 열 문제에 도전하고 FoxQuest에서 보상을 받아 보세요.">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 95%,#5233ae,#111134 66%,#08091e);color:#fff;font:16px/1.5 system-ui;text-align:center;word-break:keep-all}main{width:min(100%,640px);padding:18px}header,footer,.stats{display:flex;align-items:center;justify-content:space-between;gap:8px}header{letter-spacing:2px;font-size:13px;font-weight:850;color:#89f4e2}button,a{color:inherit;font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;text-decoration:none;touch-action:manipulation}button{padding:15px;background:#36306f;border:1px solid #776cc5;box-shadow:0 4px #16133b;transition:.12s}button:hover{background:#594e9a}button:active{transform:translateY(3px)}.cta{display:block;padding:16px;background:#75f1d3;color:#12243b;width:100%;margin:14px auto}.cta:hover{background:#acffec}h1{font:950 clamp(34px,8vw,60px)/1 system-ui;letter-spacing:-2px;margin:10px auto}p{color:#d1cbfc}section{padding:14px 0}footer{margin-top:16px;color:#ccc5fa;font-size:14px}svg{display:block;width:100%;max-height:30svh;margin:auto}em{font-style:normal;color:#ffe588}#opts{display:grid;gap:11px}#opts button{font-size:20px}#opts .yes{background:#18755d}#opts .no{background:#b53059}.stats{font-weight:800}.track{background:#ffffff26;height:8px;border-radius:15px;margin:10px 0;overflow:hidden}#time{height:100%;background:#7ffae0}#pilot{animation:soar 3s ease-in-out infinite;transform-origin:center}#word{font-size:clamp(26px,7vw,42px);margin:10px}#hint{min-height:28px;color:#ffe488;font-weight:bold}#play[hidden],#intro[hidden],#end[hidden]{display:none}@keyframes soar{50%{transform:translateY(-10px) rotate(3deg)}}@media(max-height:650px){svg{max-height:15svh}button{padding:10px}p{margin:5px 0}}@media(prefers-reduced-motion:reduce){#pilot{animation:none}}
+</style></head>
+<body><main><header>FOXQUEST ENGLISH</header>
+<svg viewBox="0 0 480 210" aria-hidden="true"><defs><radialGradient id="planet" cx=".34" cy=".24" r=".78"><stop stop-color="#bca1ff"/><stop offset="1" stop-color="#4531af"/></radialGradient></defs>
+<circle cx="232" cy="110" r="91" fill="url(#planet)"/><ellipse cx="230" cy="125" rx="182" ry="34" fill="none" stroke="#b4a2ff" stroke-width="3" transform="rotate(-14 230 125)"/>
+<g fill="#ffe58e"><path d="M75 43l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/><path d="M370 26l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/><circle cx="104" cy="119" r="4"/><circle cx="416" cy="132" r="7"/></g>
+<g id="pilot"><path d="M186 124L127 80l23 66-32 10 82 12Z" fill="#ff8a35"/><path d="M127 80l11 32 15-12Z" fill="#ffefd0"/><circle cx="237" cy="99" r="69" fill="#90ecff" fill-opacity=".35" stroke="#dffaff" stroke-width="6"/><path d="M186 56l32 17 37-1 32-21-1 55-12 26-37 17-43-19-9-25Z" fill="#ff8e37"/><path d="M186 109q33 1 50 18 17-17 50-18l-12 23-37 17-43-19Z" fill="#fff0d5"/><g fill="#30203e"><ellipse cx="214" cy="100" rx="5" ry="8"/><ellipse cx="262" cy="100" rx="5" ry="8"/><ellipse cx="238" cy="119" rx="7" ry="4"/></g><path d="M154 146h171q-12 41-87 41t-84-41" fill="#8aeeea"/><rect x="150" y="141" width="178" height="14" rx="7" fill="#fff"/><circle cx="238" cy="167" r="9" fill="#3c2caa"/></g></svg>
+<section id="intro"><h1>WORD <em>ORBIT</em></h1><p>60초 동안 영어 단어 10개를 맞혀 루미를 도와주세요.<br>뜻을 누르거나 숫자 키 1·2·3을 사용하세요.</p><button class="cta" id="start">우주 탐험 시작 →</button><small>7개 이상 정답이면 FoxQuest에서 하루 한 번 20 XP!</small></section>
+<section id="play" hidden><div class="stats"><span id="count"></span><em id="streak"></em><span id="clock"></span></div><div class="track"><div id="time"></div></div><div id="word"></div><div id="opts"></div><div id="hint" role="status"></div></section>
+<section id="end" hidden><h1 id="score"></h1><p id="msg"></p><a id="reward" class="cta" target="_blank" rel="noopener">FoxQuest에서 보상 받기 ↗</a><button id="again">다시 도전</button></section>
+<a href="/foxquest/" style="display:block;color:#8ef8df;font-weight:bold">초1~고3 영어 학습 홈 →</a><footer><a target="_blank" rel="noopener" href="/foxquest/">← 학습 홈</a><a target="_blank" rel="noopener" href="/foxquest/tests/?via=orbit">무료 영어 테스트 →</a></footer></main>
+<script>
+const words='planet:행성,orbit:궤도,launch:발사하다,moon:달,star:별,light:빛,sky:하늘,rocket:로켓,gravity:중력,earth:지구,space:우주,explore:탐험하다,land:착륙하다,night:밤,travel:여행하다,sun:태양,satellite:위성,galaxy:은하,comet:혜성,astronaut:우주 비행사'.split(',').map(x=>x.split(':'))
+const el=id=>document.getElementById(id),all=words.map((_,i)=>i)
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let queue,choices,n,correct,streak,endAt,tick,busy,trace
+function start(){
+ clearInterval(tick);n=correct=streak=0;trace='';queue=shuffle(all.slice()).slice(0,10);endAt=Date.now()+60000
+ el('intro').hidden=el('end').hidden=true;el('play').hidden=false
+ show();clock();tick=setInterval(clock,120)
+}
+function clock(){let left=Math.max(endAt-Date.now(),0);el('time').style.width=left/600+'%';el('clock').textContent=Math.ceil(left/1000)+'초';if(left===0)finish()}
+function show(){
+ if(n>=10)return finish()
+ let q=queue[n];choices=shuffle([q,...shuffle(all.filter(x=>x!==q)).slice(0,2)])
+ el('count').textContent=(n+1)+' / 10';el('word').textContent=words[q][0];el('streak').textContent=streak+' 연속 정답';el('hint').textContent=''
+ el('opts').innerHTML=choices.map((x,i)=>'<button onclick="pick('+i+')">'+(i+1)+'　'+words[x][1]+'</button>').join('');busy=false
+}
+function pick(i){
+ if(busy||el('play').hidden)return
+ if(Date.now()>=endAt)return finish()
+ busy=true;let q=queue[n],v=choices[i],ok=q===v;trace+=q.toString(36)+v.toString(36);correct+=+ok;streak=ok?streak+1:0
+ el('opts').children[i].className=ok?'yes':'no';el('opts').children[choices.indexOf(q)].className='yes'
+ el('hint').textContent=(ok?'정답! ':'기억해요 · ')+words[q].join(' = ');n++;let id=tick;setTimeout(()=>{if(id===tick&&!el('play').hidden)show()},600)
+}
+function finish(){
+ clearInterval(tick);busy=true;el('play').hidden=true;el('end').hidden=false;el('score').textContent=correct+' / 10'
+ el('msg').textContent=correct>=7?'궤도 진입 성공! 오늘의 XP를 받으세요.':'정답 7개에 도전해 보세요.'
+ el('reward').hidden=correct<7;el('reward').style.display=correct>=7?'block':'none';el('reward').href='/foxquest/?via=orbit#orbit='+trace
+ try{localStorage.orbitBest=Math.max(correct,Number(localStorage.orbitBest)||0)}catch{}
+}
+el('start').onclick=el('again').onclick=start
+window.addEventListener('keydown',e=>{if(!e.repeat&&/^[123]$/.test(e.key))pick(Number(e.key)-1)})
+</script></body></html>
+{% endraw %}
